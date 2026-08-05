@@ -64,7 +64,7 @@ def test_raise_on_missing():
 
 
 @pytest.mark.parametrize("index_name", ["mrid", "uid"])
-def test_read_pick_up_index(tmpdir: Path, index_name: list[str]):
+def test_read_pick_up_index(tmpdir: Path, index_name: str):
     df = pd.DataFrame({"ibus": 1}, index=pd.Index(["0xab"], name=index_name))
     out = tmpdir / "rawx.json"
     write_rawx(out, {"bus": df})
